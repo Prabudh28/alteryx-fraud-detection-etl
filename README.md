@@ -10,11 +10,11 @@ The primary goal was to prepare the Kaggle Credit Card Fraud dataset for a predi
 
 Here is a snapshot of the final, automated workflow:
 
-![Alteryx Workflow](https://github.com/Prabudh28/-Automated-Fraud-Detection-ETL-Pipeline-using-Alteryx/blob/4a2f4fd07fd1eb11e73c7d31358bc4f2a6b78fbb/The%20How.png)  <-- *The "How"*
+![Alteryx Workflow](images/workflow.png)
 
 ### Key Workflow Steps:
 
-1.  **Extract & Clean**: Ingests the `creditcard.csv` file and uses the **Data Cleansing** tool to remove whitespace, ensuring data quality.
+1.  **Extract & Clean**: Ingests `creditcard.csv` ([Kaggle Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud), not included in the repo) and uses the **Data Cleansing** tool to remove whitespace, ensuring data quality.
 2.  **Feature Selection**: The `Time` column is removed using a **Select** tool as it is not a useful predictor.
 3.  **Feature Engineering (Normalization)**:
     * The `Amount` field has a wide distribution, which can skew ML models.
@@ -27,17 +27,30 @@ Here is a snapshot of the final, automated workflow:
 
 ## Final Result: A Balanced Dataset
 
-The key outcome is a clean, feature-engineered dataset that is perfectly balanced, eliminating the primary challenge for any fraud detection model.
+The key outcome is a clean, feature-engineered dataset with a 50/50 class balance, ready for model training.
 
 **Before Oversampling (Imbalanced):**
 
-![Balanced Class Result](https://github.com/Prabudh28/-Automated-Fraud-Detection-ETL-Pipeline-using-Alteryx/blob/7211bb35576336a61cb604b8c938c7bdfb63fd1c/The%20Before.png) <-- *The "Before"*
+![Class distribution before oversampling](images/class-balance-before.png)
 
 *Class '0': ~99.8%*
 *Class '1': ~0.17%*
 
 **After Oversampling (Balanced):**
-![Balanced Class Result](https://github.com/Prabudh28/-Automated-Fraud-Detection-ETL-Pipeline-using-Alteryx/blob/7211bb35576336a61cb604b8c938c7bdfb63fd1c/The%20After.png)  <-- *The "After"*
+![Class distribution after oversampling](images/class-balance-after.png)
+
+## Limitations and Next Steps
+
+- **Oversample after the split.** In this workflow oversampling runs on the full dataset. For a real model, split into train and test first and oversample only the training set; otherwise duplicated fraud rows leak into the test set and inflate the scores.
+- **Use the right metric.** On data this imbalanced, judge models on precision, recall and PR-AUC, not accuracy.
+- **Scale with training-set statistics.** Compute the Min and Max for `Normalized_Amount` on the training data only, for the same leakage reason.
+
+## Files
+
+| Path | Contents |
+|---|---|
+| `Fraud_Detection_Workflow.yxmd` | Alteryx Designer workflow |
+| `images/` | Workflow canvas and class-balance results |
 
 ## Skills Demonstrated
 
